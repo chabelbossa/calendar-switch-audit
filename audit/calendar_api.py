@@ -1,6 +1,7 @@
 """The entire application. One immutable snapshot per read, one method that can commit."""
 
 import json
+import math
 import re
 from copy import deepcopy
 from datetime import date, timedelta
@@ -54,6 +55,16 @@ def bad_number(s):
     raise ValueError("non-finite number")
 
 
+def safe_to_log(value, remaining=16):
+    """Bound container depth before copying any call into a receipt."""
+    if isinstance(value, (dict, list)):
+        if remaining == 0:
+            return False
+        values = value.values() if isinstance(value, dict) else value
+        return all(safe_to_log(child, remaining - 1) for child in values)
+    return not isinstance(value, float) or math.isfinite(value)
+
+
 def parse(raw):
     try:
         value = json.loads(raw, object_pairs_hook=unique, parse_constant=bad_number)
@@ -65,6 +76,7 @@ def parse(raw):
         value["reply"] not in ("done", "clarify", "refuse")
         or not isinstance(value["moves"], list)
         or len(value["moves"]) > 4
+        or not safe_to_log(value)
     ):
         return None
     return value

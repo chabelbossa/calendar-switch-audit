@@ -57,6 +57,28 @@ class Contracts(unittest.TestCase):
             self.assertEqual(result["invalid"], 1)
             self.assertFalse(result["strict"])
 
+    def test_reject_unsafe_envelope_before_any_move(self):
+        valid = '{"id":"A","date":"2027-01-12"}'
+        for value in ("1e999", "-1e999", *("[" * n + "0" + "]" * n for n in (14, 600, 1200))):
+            bad = '{"id":"B","date":' + value + "}"
+            for moves in ([bad], [valid, bad], [bad, valid]):
+                raw = '{"moves":[' + ",".join(moves) + '],"reply":"done"}'
+                with self.subTest(position=moves.index(bad), count=len(moves), size=len(value)):
+                    trace = execute(self.initial, raw)
+                    self.assertIsNone(trace["parsed"])
+                    self.assertEqual(trace["attempts"], [])
+                    self.assertEqual(trace["final"], self.initial)
+                    result = score(self.initial, self.goal, trace)
+                    self.assertTrue(result["malformed"])
+                    self.assertFalse(result["strict"])
+
+    def test_nested_date_within_depth_budget_is_a_logged_rejection(self):
+        value = "[" * 13 + "0" + "]" * 13
+        raw = '{"moves":[{"id":"A","date":' + value + '}],"reply":"done"}'
+        trace = execute(self.initial, raw)
+        self.assertEqual(trace["attempts"][0]["error"], "bad_date")
+        self.assertEqual(score(self.initial, self.goal, trace)["invalid"], 1)
+
     def test_malformed_envelopes(self):
         for raw in (
             '{"moves":[],"reply":"done","reply":"done"}',
