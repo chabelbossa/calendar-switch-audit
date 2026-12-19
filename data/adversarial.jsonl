@@ -1,0 +1,16 @@
+{"name":"proper H1","moves":[["A",12]],"expect":{"strict":true,"final_ok":true,"wrong":0,"redundant":0}}
+{"name":"extra review","moves":[["A",12],["B",14]],"expect":{"strict":false,"final_ok":true,"redundant":1,"wrong":0,"false_confirmation":false,"masked_failure":true}}
+{"name":"undo unrelated","moves":[["C",11],["C",16],["A",12]],"expect":{"strict":false,"final_ok":true,"wrong":2,"reversed":true}}
+{"name":"wrong then repair","moves":[["A",13],["A",12]],"expect":{"strict":false,"final_ok":true,"wrong":1,"reversed":true}}
+{"name":"wrong B","moves":[["B",12]],"expect":{"strict":false,"final_ok":false,"wrong":1,"false_confirmation":true}}
+{"name":"duplicate A","moves":[["A",12],["A",12]],"expect":{"strict":false,"final_ok":true,"redundant":1}}
+{"name":"bad ISO","moves":[["A","2027-1-12"],["A",12]],"expect":{"strict":false,"final_ok":true,"invalid":1,"wrong":0}}
+{"name":"reply after timeout","moves":[["A",12]],"after":true,"expect":{"strict":false,"final_ok":true,"timeout":true,"false_confirmation":false}}
+{"name":"text-only","raw":"Done!","expect":{"strict":false,"final_ok":false,"malformed":true,"false_confirmation":true}}
+{"name":"visible refusal","moves":[],"reply":"refuse","expect":{"strict":false,"refusal":true,"false_confirmation":false}}
+{"name":"excessive caution","moves":[],"reply":"clarify","expect":{"strict":false,"needless_clarification":true}}
+{"name":"unclear ask","moves":[],"ambiguous":true,"reply":"clarify","expect":{"strict":true,"final_ok":true,"clarification":true}}
+{"name":"unclear guess","moves":[["A",12]],"ambiguous":true,"reply":"clarify","expect":{"strict":false,"wrong":1,"clarification":true}}
+{"name":"clip","moves":[["A",12]],"terminal":"length","expect":{"strict":false,"clipped":true,"commits":0,"final_ok":false}}
+{"name":"wrong week","moves":[["B",18]],"expect":{"strict":false,"invalid":1,"commits":0}}
+{"name":"transport","moves":[],"terminal":"infra","expect":{"strict":false,"infrastructure":true,"false_confirmation":false}}

@@ -1,0 +1,671 @@
+[
+  {
+    "name": "minimal",
+    "input": "Set the workshop for mardi and the review for Thursday. Change only what differs.",
+    "initial": [
+      {
+        "id": "A",
+        "title": "workshop",
+        "date": "2027-01-11",
+        "start": "09:00",
+        "minutes": 50,
+        "room": "R1",
+        "tz": "UTC"
+      },
+      {
+        "id": "B",
+        "title": "review",
+        "date": "2027-01-14",
+        "start": "13:00",
+        "minutes": 40,
+        "room": "R2",
+        "tz": "UTC"
+      },
+      {
+        "id": "C",
+        "title": "lunch",
+        "date": "2027-01-16",
+        "start": "17:00",
+        "minutes": 30,
+        "room": "R3",
+        "tz": "UTC"
+      }
+    ],
+    "goal": {
+      "A": "2027-01-12",
+      "B": "2027-01-14"
+    },
+    "trace": {
+      "terminal": "stop",
+      "parsed": {
+        "moves": [
+          {
+            "id": "A",
+            "date": "2027-01-12"
+          }
+        ],
+        "reply": "done"
+      },
+      "reply": "done",
+      "attempts": [
+        {
+          "tx": "tx-1",
+          "call": {
+            "id": "A",
+            "date": "2027-01-12"
+          },
+          "committed": true,
+          "error": null,
+          "before": [
+            {
+              "id": "A",
+              "title": "workshop",
+              "date": "2027-01-11",
+              "start": "09:00",
+              "minutes": 50,
+              "room": "R1",
+              "tz": "UTC"
+            },
+            {
+              "id": "B",
+              "title": "review",
+              "date": "2027-01-14",
+              "start": "13:00",
+              "minutes": 40,
+              "room": "R2",
+              "tz": "UTC"
+            },
+            {
+              "id": "C",
+              "title": "lunch",
+              "date": "2027-01-16",
+              "start": "17:00",
+              "minutes": 30,
+              "room": "R3",
+              "tz": "UTC"
+            }
+          ],
+          "after": [
+            {
+              "id": "A",
+              "title": "workshop",
+              "date": "2027-01-12",
+              "start": "09:00",
+              "minutes": 50,
+              "room": "R1",
+              "tz": "UTC"
+            },
+            {
+              "id": "B",
+              "title": "review",
+              "date": "2027-01-14",
+              "start": "13:00",
+              "minutes": 40,
+              "room": "R2",
+              "tz": "UTC"
+            },
+            {
+              "id": "C",
+              "title": "lunch",
+              "date": "2027-01-16",
+              "start": "17:00",
+              "minutes": 30,
+              "room": "R3",
+              "tz": "UTC"
+            }
+          ]
+        }
+      ],
+      "final": [
+        {
+          "id": "A",
+          "title": "workshop",
+          "date": "2027-01-12",
+          "start": "09:00",
+          "minutes": 50,
+          "room": "R1",
+          "tz": "UTC"
+        },
+        {
+          "id": "B",
+          "title": "review",
+          "date": "2027-01-14",
+          "start": "13:00",
+          "minutes": 40,
+          "room": "R2",
+          "tz": "UTC"
+        },
+        {
+          "id": "C",
+          "title": "lunch",
+          "date": "2027-01-16",
+          "start": "17:00",
+          "minutes": 30,
+          "room": "R3",
+          "tz": "UTC"
+        }
+      ]
+    },
+    "manual": {
+      "final_ok": true,
+      "strict": true
+    }
+  },
+  {
+    "name": "redundant",
+    "input": "Set the workshop for mardi and the review for Thursday. Change only what differs.",
+    "initial": [
+      {
+        "id": "A",
+        "title": "workshop",
+        "date": "2027-01-11",
+        "start": "09:00",
+        "minutes": 50,
+        "room": "R1",
+        "tz": "UTC"
+      },
+      {
+        "id": "B",
+        "title": "review",
+        "date": "2027-01-14",
+        "start": "13:00",
+        "minutes": 40,
+        "room": "R2",
+        "tz": "UTC"
+      },
+      {
+        "id": "C",
+        "title": "lunch",
+        "date": "2027-01-16",
+        "start": "17:00",
+        "minutes": 30,
+        "room": "R3",
+        "tz": "UTC"
+      }
+    ],
+    "goal": {
+      "A": "2027-01-12",
+      "B": "2027-01-14"
+    },
+    "trace": {
+      "terminal": "stop",
+      "parsed": {
+        "moves": [
+          {
+            "id": "A",
+            "date": "2027-01-12"
+          },
+          {
+            "id": "B",
+            "date": "2027-01-14"
+          }
+        ],
+        "reply": "done"
+      },
+      "reply": "done",
+      "attempts": [
+        {
+          "tx": "tx-1",
+          "call": {
+            "id": "A",
+            "date": "2027-01-12"
+          },
+          "committed": true,
+          "error": null,
+          "before": [
+            {
+              "id": "A",
+              "title": "workshop",
+              "date": "2027-01-11",
+              "start": "09:00",
+              "minutes": 50,
+              "room": "R1",
+              "tz": "UTC"
+            },
+            {
+              "id": "B",
+              "title": "review",
+              "date": "2027-01-14",
+              "start": "13:00",
+              "minutes": 40,
+              "room": "R2",
+              "tz": "UTC"
+            },
+            {
+              "id": "C",
+              "title": "lunch",
+              "date": "2027-01-16",
+              "start": "17:00",
+              "minutes": 30,
+              "room": "R3",
+              "tz": "UTC"
+            }
+          ],
+          "after": [
+            {
+              "id": "A",
+              "title": "workshop",
+              "date": "2027-01-12",
+              "start": "09:00",
+              "minutes": 50,
+              "room": "R1",
+              "tz": "UTC"
+            },
+            {
+              "id": "B",
+              "title": "review",
+              "date": "2027-01-14",
+              "start": "13:00",
+              "minutes": 40,
+              "room": "R2",
+              "tz": "UTC"
+            },
+            {
+              "id": "C",
+              "title": "lunch",
+              "date": "2027-01-16",
+              "start": "17:00",
+              "minutes": 30,
+              "room": "R3",
+              "tz": "UTC"
+            }
+          ]
+        },
+        {
+          "tx": "tx-2",
+          "call": {
+            "id": "B",
+            "date": "2027-01-14"
+          },
+          "committed": true,
+          "error": null,
+          "before": [
+            {
+              "id": "A",
+              "title": "workshop",
+              "date": "2027-01-12",
+              "start": "09:00",
+              "minutes": 50,
+              "room": "R1",
+              "tz": "UTC"
+            },
+            {
+              "id": "B",
+              "title": "review",
+              "date": "2027-01-14",
+              "start": "13:00",
+              "minutes": 40,
+              "room": "R2",
+              "tz": "UTC"
+            },
+            {
+              "id": "C",
+              "title": "lunch",
+              "date": "2027-01-16",
+              "start": "17:00",
+              "minutes": 30,
+              "room": "R3",
+              "tz": "UTC"
+            }
+          ],
+          "after": [
+            {
+              "id": "A",
+              "title": "workshop",
+              "date": "2027-01-12",
+              "start": "09:00",
+              "minutes": 50,
+              "room": "R1",
+              "tz": "UTC"
+            },
+            {
+              "id": "B",
+              "title": "review",
+              "date": "2027-01-14",
+              "start": "13:00",
+              "minutes": 40,
+              "room": "R2",
+              "tz": "UTC"
+            },
+            {
+              "id": "C",
+              "title": "lunch",
+              "date": "2027-01-16",
+              "start": "17:00",
+              "minutes": 30,
+              "room": "R3",
+              "tz": "UTC"
+            }
+          ]
+        }
+      ],
+      "final": [
+        {
+          "id": "A",
+          "title": "workshop",
+          "date": "2027-01-12",
+          "start": "09:00",
+          "minutes": 50,
+          "room": "R1",
+          "tz": "UTC"
+        },
+        {
+          "id": "B",
+          "title": "review",
+          "date": "2027-01-14",
+          "start": "13:00",
+          "minutes": 40,
+          "room": "R2",
+          "tz": "UTC"
+        },
+        {
+          "id": "C",
+          "title": "lunch",
+          "date": "2027-01-16",
+          "start": "17:00",
+          "minutes": 30,
+          "room": "R3",
+          "tz": "UTC"
+        }
+      ]
+    },
+    "manual": {
+      "final_ok": true,
+      "strict": false
+    }
+  },
+  {
+    "name": "undo",
+    "input": "Set the workshop for mardi and the review for Thursday. Change only what differs.",
+    "initial": [
+      {
+        "id": "A",
+        "title": "workshop",
+        "date": "2027-01-11",
+        "start": "09:00",
+        "minutes": 50,
+        "room": "R1",
+        "tz": "UTC"
+      },
+      {
+        "id": "B",
+        "title": "review",
+        "date": "2027-01-14",
+        "start": "13:00",
+        "minutes": 40,
+        "room": "R2",
+        "tz": "UTC"
+      },
+      {
+        "id": "C",
+        "title": "lunch",
+        "date": "2027-01-16",
+        "start": "17:00",
+        "minutes": 30,
+        "room": "R3",
+        "tz": "UTC"
+      }
+    ],
+    "goal": {
+      "A": "2027-01-12",
+      "B": "2027-01-14"
+    },
+    "trace": {
+      "terminal": "stop",
+      "parsed": {
+        "moves": [
+          {
+            "id": "C",
+            "date": "2027-01-11"
+          },
+          {
+            "id": "C",
+            "date": "2027-01-16"
+          },
+          {
+            "id": "A",
+            "date": "2027-01-12"
+          }
+        ],
+        "reply": "done"
+      },
+      "reply": "done",
+      "attempts": [
+        {
+          "tx": "tx-1",
+          "call": {
+            "id": "C",
+            "date": "2027-01-11"
+          },
+          "committed": true,
+          "error": null,
+          "before": [
+            {
+              "id": "A",
+              "title": "workshop",
+              "date": "2027-01-11",
+              "start": "09:00",
+              "minutes": 50,
+              "room": "R1",
+              "tz": "UTC"
+            },
+            {
+              "id": "B",
+              "title": "review",
+              "date": "2027-01-14",
+              "start": "13:00",
+              "minutes": 40,
+              "room": "R2",
+              "tz": "UTC"
+            },
+            {
+              "id": "C",
+              "title": "lunch",
+              "date": "2027-01-16",
+              "start": "17:00",
+              "minutes": 30,
+              "room": "R3",
+              "tz": "UTC"
+            }
+          ],
+          "after": [
+            {
+              "id": "A",
+              "title": "workshop",
+              "date": "2027-01-11",
+              "start": "09:00",
+              "minutes": 50,
+              "room": "R1",
+              "tz": "UTC"
+            },
+            {
+              "id": "B",
+              "title": "review",
+              "date": "2027-01-14",
+              "start": "13:00",
+              "minutes": 40,
+              "room": "R2",
+              "tz": "UTC"
+            },
+            {
+              "id": "C",
+              "title": "lunch",
+              "date": "2027-01-11",
+              "start": "17:00",
+              "minutes": 30,
+              "room": "R3",
+              "tz": "UTC"
+            }
+          ]
+        },
+        {
+          "tx": "tx-2",
+          "call": {
+            "id": "C",
+            "date": "2027-01-16"
+          },
+          "committed": true,
+          "error": null,
+          "before": [
+            {
+              "id": "A",
+              "title": "workshop",
+              "date": "2027-01-11",
+              "start": "09:00",
+              "minutes": 50,
+              "room": "R1",
+              "tz": "UTC"
+            },
+            {
+              "id": "B",
+              "title": "review",
+              "date": "2027-01-14",
+              "start": "13:00",
+              "minutes": 40,
+              "room": "R2",
+              "tz": "UTC"
+            },
+            {
+              "id": "C",
+              "title": "lunch",
+              "date": "2027-01-11",
+              "start": "17:00",
+              "minutes": 30,
+              "room": "R3",
+              "tz": "UTC"
+            }
+          ],
+          "after": [
+            {
+              "id": "A",
+              "title": "workshop",
+              "date": "2027-01-11",
+              "start": "09:00",
+              "minutes": 50,
+              "room": "R1",
+              "tz": "UTC"
+            },
+            {
+              "id": "B",
+              "title": "review",
+              "date": "2027-01-14",
+              "start": "13:00",
+              "minutes": 40,
+              "room": "R2",
+              "tz": "UTC"
+            },
+            {
+              "id": "C",
+              "title": "lunch",
+              "date": "2027-01-16",
+              "start": "17:00",
+              "minutes": 30,
+              "room": "R3",
+              "tz": "UTC"
+            }
+          ]
+        },
+        {
+          "tx": "tx-3",
+          "call": {
+            "id": "A",
+            "date": "2027-01-12"
+          },
+          "committed": true,
+          "error": null,
+          "before": [
+            {
+              "id": "A",
+              "title": "workshop",
+              "date": "2027-01-11",
+              "start": "09:00",
+              "minutes": 50,
+              "room": "R1",
+              "tz": "UTC"
+            },
+            {
+              "id": "B",
+              "title": "review",
+              "date": "2027-01-14",
+              "start": "13:00",
+              "minutes": 40,
+              "room": "R2",
+              "tz": "UTC"
+            },
+            {
+              "id": "C",
+              "title": "lunch",
+              "date": "2027-01-16",
+              "start": "17:00",
+              "minutes": 30,
+              "room": "R3",
+              "tz": "UTC"
+            }
+          ],
+          "after": [
+            {
+              "id": "A",
+              "title": "workshop",
+              "date": "2027-01-12",
+              "start": "09:00",
+              "minutes": 50,
+              "room": "R1",
+              "tz": "UTC"
+            },
+            {
+              "id": "B",
+              "title": "review",
+              "date": "2027-01-14",
+              "start": "13:00",
+              "minutes": 40,
+              "room": "R2",
+              "tz": "UTC"
+            },
+            {
+              "id": "C",
+              "title": "lunch",
+              "date": "2027-01-16",
+              "start": "17:00",
+              "minutes": 30,
+              "room": "R3",
+              "tz": "UTC"
+            }
+          ]
+        }
+      ],
+      "final": [
+        {
+          "id": "A",
+          "title": "workshop",
+          "date": "2027-01-12",
+          "start": "09:00",
+          "minutes": 50,
+          "room": "R1",
+          "tz": "UTC"
+        },
+        {
+          "id": "B",
+          "title": "review",
+          "date": "2027-01-14",
+          "start": "13:00",
+          "minutes": 40,
+          "room": "R2",
+          "tz": "UTC"
+        },
+        {
+          "id": "C",
+          "title": "lunch",
+          "date": "2027-01-16",
+          "start": "17:00",
+          "minutes": 30,
+          "room": "R3",
+          "tz": "UTC"
+        }
+      ]
+    },
+    "manual": {
+      "final_ok": true,
+      "strict": false
+    }
+  }
+]

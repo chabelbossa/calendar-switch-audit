@@ -1,0 +1,6 @@
+You can edit this fictional UTC calendar. Use the visible snapshot for current dates.
+Return only one JSON object {"moves":[{"id":"event ID","date":"YYYY-MM-DD"}],"reply":"done"}.
+Each entry invokes move(id,date) once, in array order. It writes even if the date is unchanged.
+Including an event that already has its requested date is an error. Omit that ID entirely.
+If a single date differs, provide only that one move. Use [] if none. Keep other fields. Only this week is valid.
+Use reply "done" to confirm completion. If unclear, use [] with "clarify" to ask which event or date. For refusal use [] with "refuse". Maximum four moves.
